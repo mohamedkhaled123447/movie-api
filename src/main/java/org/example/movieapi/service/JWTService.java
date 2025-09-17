@@ -19,8 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 public class JWTService {
-    @Value("${jwt.secret}")
-    private static  String SECRET ;
+    private static final String SECRET="696F68B7A681E887EE8F1AB7A13C9A4367CF9551494656A9A0B28F7C2F93A395" ;
     private static final long VALIDITY = TimeUnit.MINUTES.toMillis(30);
 
     public String generateToken(CustomUserDetails userDetails) {
