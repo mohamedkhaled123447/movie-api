@@ -26,7 +26,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String> handleOther(Exception ex) {
-        ex.printStackTrace(); // log
         return ResponseEntity.internalServerError().body("Unexpected error: " + ex.getMessage());
     }
 }

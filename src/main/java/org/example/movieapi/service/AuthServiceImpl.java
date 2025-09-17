@@ -1,22 +1,22 @@
 package org.example.movieapi.service;
 
-
 import lombok.RequiredArgsConstructor;
+import org.example.movieapi.entity.User;
+import org.example.movieapi.entity.Role;
 import org.example.movieapi.dto.AuthRequest;
 import org.example.movieapi.dto.AuthResponse;
 import org.example.movieapi.dto.RegisterRequest;
 import org.example.movieapi.dto.RegisterResponse;
-import org.example.movieapi.entity.Role;
-import org.example.movieapi.entity.User;
 import org.example.movieapi.repository.RoleRepository;
 import org.example.movieapi.repository.UserRepository;
+import org.example.movieapi.security.CustomUserDetails;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import java.math.BigDecimal;
 import java.util.Set;
 
 @Service
@@ -33,7 +33,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse login(AuthRequest request) {
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
         if (authentication.isAuthenticated()) {
-            AuthResponse response = new AuthResponse(jwtService.generateToken(userService.loadUserByUsername(request.getUsername())));
+            AuthResponse response = new AuthResponse(jwtService.generateToken((CustomUserDetails) userService.loadUserByUsername(request.getUsername())));
             return response;
         }
         throw new RuntimeException("invalid credentials");
@@ -42,18 +42,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public RegisterResponse register(RegisterRequest request) {
 
-
-        Role role = roleRepository.findByName("USER")
-                .orElse(Role
-                        .builder()
-                        .name("USER")
-                        .build()
-                );
-        userRepository.findByUsername(request.getUsername()).ifPresent(user -> {
-                    throw new RuntimeException("user already exists");
-                }
-        );
-
+        Role role = roleRepository.findByName("USER").get();
         User user = User.builder()
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))

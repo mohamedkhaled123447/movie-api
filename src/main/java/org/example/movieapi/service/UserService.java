@@ -1,10 +1,9 @@
 package org.example.movieapi.service;
-
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.movieapi.entity.User;
 import org.example.movieapi.repository.UserRepository;
+import org.example.movieapi.security.CustomUserDetails;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -32,8 +31,10 @@ public class UserService implements UserDetailsService {
                 .stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
                 .collect(Collectors.toList());
-        return org.springframework.security.core.userdetails.User.builder()
-                .username(username)
+        return CustomUserDetails
+                .builder()
+                .id(user.getId())
+                .username(user.getUsername())
                 .password(user.getPassword())
                 .authorities(authorities)
                 .build();

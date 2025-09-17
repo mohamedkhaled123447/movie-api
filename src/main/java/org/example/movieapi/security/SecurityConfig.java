@@ -34,8 +34,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(registry -> {
-                    registry.requestMatchers("/api/login").permitAll();
-                    registry.requestMatchers("/api/register").permitAll();
+                    registry.requestMatchers("/api/v1/auth/**").permitAll();
                     registry.anyRequest().authenticated();
                 })
                 .httpBasic(httpBasic -> httpBasic.realmName("myApp"))
